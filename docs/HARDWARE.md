@@ -78,13 +78,21 @@ uv tool install --upgrade mflux
 | GPU | Apple Metal | — |
 
 **额外依赖**：
-- IndexTTS-2 仓库需单独 clone + 设置 venv（`/Users/gowork/Desktop/all/software/index-tts`）
-- 启动 HTTP API 服务：
-  ```bash
-  cd /path/to/index-tts
-  .venv/bin/python /path/to/indextts_api.py --port 9876
-  ```
-- 需准备一段 5-10 秒清晰参考音频（声音克隆 ref）
+- IndexTTS-2 仓库需单独 clone + 设置 venv（任意路径，记录到环境变量）
+- 准备一段 5-10 秒清晰参考音频（声音克隆 ref，最好是温柔老师/家长的录音）
+- 配置环境变量 + 启动 HTTP API 服务：
+
+```bash
+# 1. 一次性配置（写入 ~/.zshrc 或 ~/.bashrc）
+export INDEXTTS_REPO_DIR=/path/to/your/index-tts
+export INDEXTTS_REF_AUDIO_ZH=/path/to/your-chinese-ref.wav
+export INDEXTTS_REF_AUDIO_EN=/path/to/your-english-ref.wav  # 可选，没设会回落到 ZH
+export INDEXTTS_API_URL=http://127.0.0.1:9876/tts            # 可选，默认值
+
+# 2. 每次开机后启动服务（推荐写成 alias）
+cd $INDEXTTS_REPO_DIR
+.venv/bin/python <path-to>/indextts_api.py --port 9876
+```
 
 **单张卡耗时**：图 ~25s + 音 ~3-5s/段（首次加载模型多 30s）
 

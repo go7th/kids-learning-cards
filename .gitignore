@@ -31,3 +31,8 @@ exports/
 # Local environment overrides
 .env
 .env.local
+
+# Generated audio files (cloned from private reference voice — keep local only)
+# Re-generate by users with their own ref audio or via edge-tts cloud provider.
+*-card/output/audio/
+

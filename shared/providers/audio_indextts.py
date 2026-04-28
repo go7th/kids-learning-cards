@@ -1,19 +1,37 @@
-"""Local audio provider: IndexTTS-2 HTTP API (voice cloning)."""
+"""Local audio provider: IndexTTS-2 HTTP API (voice cloning).
+
+Configuration via environment variables (no hardcoded paths):
+
+  INDEXTTS_REF_AUDIO_ZH   path to a Chinese reference WAV (5-10s, single speaker)
+  INDEXTTS_REF_AUDIO_EN   path to an English reference WAV (optional; falls back to ZH)
+  INDEXTTS_API_URL        HTTP endpoint, default http://127.0.0.1:9876/tts
+  INDEXTTS_REPO_DIR       only used in error messages to remind you of the install path
+
+Start the service first:
+    cd $INDEXTTS_REPO_DIR
+    .venv/bin/python /path/to/indextts_api.py --port 9876
+"""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import requests
 
 NAME = "indextts"
-URL = "http://127.0.0.1:9876/tts"
-HEALTH_URL = "http://127.0.0.1:9876/health"
 
-# Default reference audio per language. Override via ref_audio.
-DEFAULT_REFS = {
-    "en": "/Users/gowork/Desktop/all/mywork/ArticleFlow/server/uploads/voice-samples/62091b52-5f76-4ab7-b7b8-57782735db10_f5ref_8s.wav",
-    "zh": "/Users/gowork/Desktop/all/mywork/ArticleFlow/server/uploads/voice-samples/62091b52-5f76-4ab7-b7b8-57782735db10_f5ref_8s.wav",
-}
+URL = os.environ.get("INDEXTTS_API_URL", "http://127.0.0.1:9876/tts")
+HEALTH_URL = URL.rsplit("/", 1)[0] + "/health"
+
+
+def _default_ref(lang: str) -> str | None:
+    """Read INDEXTTS_REF_AUDIO_<LANG> env var, falling back from EN to ZH."""
+    key = f"INDEXTTS_REF_AUDIO_{lang.upper()}"
+    if v := os.environ.get(key):
+        return v
+    if lang == "en":
+        return os.environ.get("INDEXTTS_REF_AUDIO_ZH")
+    return None
 
 
 def is_alive(timeout: float = 1.0) -> bool:
@@ -32,14 +50,23 @@ def generate(
     timeout: int = 300,
     **_: object,
 ) -> Path:
-    ref = Path(ref_audio) if ref_audio else Path(DEFAULT_REFS[lang])
+    ref_path = ref_audio or _default_ref(lang)
+    if not ref_path:
+        raise RuntimeError(
+            f"No reference audio configured. Set the environment variable "
+            f"INDEXTTS_REF_AUDIO_{lang.upper()} to a path of a 5-10s WAV file "
+            f"(single speaker, clean recording). See docs/HARDWARE.md."
+        )
+    ref = Path(ref_path)
     if not ref.exists():
         raise FileNotFoundError(f"Reference audio missing: {ref}")
     if not is_alive():
+        repo_dir = os.environ.get("INDEXTTS_REPO_DIR", "<INDEXTTS_REPO_DIR>")
         raise RuntimeError(
-            "IndexTTS service not at 127.0.0.1:9876. Start with: "
-            "cd /Users/gowork/Desktop/all/software/index-tts && "
-            ".venv/bin/python /Users/gowork/Desktop/all/mywork/ArticleFlow/server/scripts/indextts_api.py --port 9876"
+            f"IndexTTS service not reachable at {URL}.\n"
+            f"Start it with:\n"
+            f"  cd {repo_dir}\n"
+            f"  .venv/bin/python <path>/indextts_api.py --port 9876"
         )
     with ref.open("rb") as f:
         files = {"audio": (ref.name, f, "audio/wav")}
