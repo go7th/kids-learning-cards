@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ card.subject }} · 数字学习卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #EAF4FF; --card: #FFFFFF; --accent: #4A86E8; --soft: #C8DEF8; --soft-bg: #EAF4FF; --text: #3A3A3A; --muted: #8A8A8A; --border: #DCE6F2; }
+body { font-family: 'Quicksand','Noto Serif SC',sans-serif; }
+{% include "_base_css.j2" %}
+.hero-num { font-size: 100px; font-weight: 700; color: var(--accent); line-height: 1; }
+.hero-bilingual { margin-top: 8px; font-size: 18px; }
+.hero-bilingual b { color: var(--accent); }
+.dots { display: flex; justify-content: center; gap: 12px; margin: 6px 0; flex-wrap: wrap; }
+.dot { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); }
+.fingers { font-size: 32px; text-align: center; letter-spacing: 4px; }
+.decomp-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; font-size: 22px; font-weight: 700; }
+.decomp-row .left, .decomp-row .right { color: var(--accent); }
+.decomp-row .equals { color: var(--muted); font-size: 16px; }
+.decomp-blocks { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
+.decomp-blocks .block { width: 18px; height: 18px; border-radius: 4px; }
+.decomp-blocks .block.a { background: #F08C3F; }
+.decomp-blocks .block.b { background: #4A86E8; }
+.compare { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 36px; font-weight: 700; }
+.compare .num { color: var(--accent); }
+.compare .op { color: var(--muted); }
+.compare .self { color: #E85A4F; transform: scale(1.2); }
+.math-row { background: var(--soft-bg); padding: 14px; border-radius: 12px; text-align: center; font-size: 24px; font-weight: 700; margin: 6px 0; color: var(--accent); }
+.sentence { background: var(--soft-bg); padding: 12px; border-radius: 12px; margin: 6px 0; }
+.sentence .zh { font-size: 18px; font-weight: 700; color: var(--accent); }
+.sentence .en { font-size: 14px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="nav"><a href="../../index.html">← 全部卡片</a></div>
+
+  <div class="module hero">
+    <div class="hero-num">{{ card.subject }}</div>
+    <div class="hero-bilingual">
+      {% if card.zh %}<b>{{ card.zh }}</b>{% endif %}
+      {% if card.zh and card.en %} · {% endif %}
+      {% if card.en %}{{ card.en }}{% endif %}
+    </div>
+    <div class="hero-meta">
+      {% if card.place %}<span>{{ card.place }}</span>{% endif %}
+      {% if card.parity %}<span>{{ card.parity }}</span>{% endif %}
+      <span>{{ card.age_band or '5-7' }} 岁</span>
+    </div>
+  </div>
+
+  {% if paths.image_path %}
+  <div class="module illustration">
+    <img src="{{ paths.image_path }}" alt="数字 {{ card.subject }}">
+  </div>
+  {% endif %}
+
+  {% if card.show_quantity %}
+  <div class="module">
+    <div class="module-title">👁️ 数一数（数感）</div>
+    <div class="dots">
+      {% for _ in range(card.subject|int if card.subject|int <= 20 else 10) %}<div class="dot"></div>{% endfor %}
+    </div>
+    {% if card.fingers %}<div class="fingers">{{ card.fingers }}</div>{% endif %}
+    <div style="text-align:center;font-size:13px;color:var(--muted);margin-top:6px;">{{ card.quantity_note or (card.subject + ' 个点') }}</div>
+  </div>
+  {% endif %}
+
+  {% if card.decompositions %}
+  <div class="module">
+    <div class="module-title">🧩 {{ card.subject }} 的分解</div>
+    {% for d in card.decompositions %}
+    <div class="decomp-row">
+      <span class="left">{{ d.a }}</span><span class="equals">+</span><span class="right">{{ d.b }}</span>
+      <span class="equals">=</span><span style="color:#E85A4F;">{{ card.subject }}</span>
+    </div>
+    <div class="decomp-blocks">
+      {% for _ in range(d.a) %}<div class="block a"></div>{% endfor %}
+      {% for _ in range(d.b) %}<div class="block b"></div>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if card.neighbors %}
+  <div class="module">
+    <div class="module-title">📊 比一比</div>
+    <div class="compare">
+      <span class="num">{{ card.neighbors[0] }}</span><span class="op">&lt;</span>
+      <span class="self">{{ card.subject }}</span>
+      <span class="op">&lt;</span><span class="num">{{ card.neighbors[1] }}</span>
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--muted);margin-top:6px;">{{ card.subject }} 比 {{ card.neighbors[0] }} 多 1，比 {{ card.neighbors[1] }} 少 1</div>
+  </div>
+  {% endif %}
+
+  {% if card.math %}
+  <div class="module">
+    <div class="module-title">➕ 加加减减</div>
+    {% for eq in card.math %}<div class="math-row">{{ eq }}</div>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if card.sentences %}
+  <div class="module">
+    <div class="module-title">🏠 生活里的 {{ card.subject }}</div>
+    {% for s in card.sentences %}
+    <div class="sentence">
+      <div class="zh">{{ s.zh }}</div>
+      {% if s.en %}<div class="en">{{ s.en }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if paths.audio_files %}
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      {% for label, src in paths.audio_files.items() %}
+      <button class="btn" onclick="play('{{ src }}')">🔊 {{ card.audio_labels[label] if card.audio_labels and label in card.audio_labels else label }}</button>
+      {% endfor %}
+    </div>
+    <audio id="player" preload="none"></audio>
+  </div>
+  {% endif %}
+
+  {% if card.parent_steps %}
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    {% for step in card.parent_steps %}
+    <div class="parent-step"><div class="num">{{ loop.index }}</div><div class="text">{{ step|safe }}</div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="module">
+    <div class="sources">
+      📚 人教版一上数学 · 皮亚杰数感发展论 · CPA 学习路径<br>
+      🎨 插画：{{ card.image.provider if card.image and card.image.provider else 'mflux' }} · 🔊 发音：IndexTTS-2 / Edge TTS<br>
+    </div>
+  </div>
+</div>
+
+<script>
+const player = document.getElementById('player');
+function play(src) { player.pause(); player.src = src; player.currentTime = 0; player.play().catch(e => console.error('播放失败:', e)); }
+</script>
+</body>
+</html>

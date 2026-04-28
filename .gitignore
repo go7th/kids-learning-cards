@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Claude Code local
+.claude/
+
+# Generated PDFs (regeneratable via tools/export_pdf.py)
+exports/
+
+# Temporary
+/tmp/
+*.log
+*.tmp
+
+# HF/MLX caches (should never end up here, but just in case)
+.cache/
+
+# Local environment overrides
+.env
+.env.local

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ card.subject }} · 词语卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #F4FBE8; --card: #FFFFFF; --accent: #6BAE3A; --soft: #D6EBB6; --soft-bg: #F1F8DD; --text: #3A3A3A; --muted: #8A8A8A; --border: #E0EDC9; }
+body { font-family: 'Noto Serif SC',sans-serif; }
+{% include "_base_css.j2" %}
+.hero-word { font-size: 60px; font-weight: 700; color: var(--accent); letter-spacing: 4px; line-height: 1; }
+.hero-pin { font-size: 20px; color: var(--muted); margin-top: 8px; letter-spacing: 4px; }
+.concept { background: var(--soft-bg); padding: 14px; border-radius: 12px; line-height: 1.8; font-size: 15px; }
+.concept b { color: var(--accent); }
+.family-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.family-item { background: var(--soft-bg); padding: 10px 4px; border-radius: 10px; text-align: center; }
+.family-item .emoji { font-size: 28px; display: block; }
+.family-item .label { font-size: 13px; color: var(--text); margin-top: 4px; font-weight: 700; }
+.family-item.self { background: var(--soft); }
+.parts { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.parts .char { font-size: 32px; font-weight: 700; color: var(--accent); background: var(--soft-bg); min-width: 64px; height: 64px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.parts .plus { font-size: 24px; color: var(--muted); }
+.parts-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.ladder-step { padding: 8px 0; }
+.ladder-step .label { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+.ladder-step .text { font-size: 18px; margin-top: 4px; line-height: 1.6; }
+.ladder-step .text.big { font-size: 28px; font-weight: 700; color: var(--accent); }
+.ladder-step .pin { font-size: 12px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="nav"><a href="../../index.html">← 全部卡片</a></div>
+
+  <div class="module hero">
+    <div class="hero-word">{{ card.subject }}</div>
+    {% if card.pinyin %}<div class="hero-pin">{{ card.pinyin }}</div>{% endif %}
+    <div class="hero-meta">
+      {% if card.pos %}<span>{{ card.pos }}</span>{% endif %}
+      {% if card.category %}<span>{{ card.category }}</span>{% endif %}
+      <span>{{ card.age_band or '5-7' }} 岁</span>
+    </div>
+  </div>
+
+  {% if paths.image_path %}
+  <div class="module illustration">
+    <img src="{{ paths.image_path }}" alt="{{ card.subject }}">
+  </div>
+  {% endif %}
+
+  {% if card.concept %}
+  <div class="module">
+    <div class="module-title">💡 词义画面</div>
+    <div class="concept">{{ card.concept|safe }}</div>
+  </div>
+  {% endif %}
+
+  {% if card.family %}
+  <div class="module">
+    <div class="module-title">{{ card.family.title or '🍎 同类家族' }}</div>
+    <div class="family-grid">
+      {% for item in card.family.items %}
+      <div class="family-item{% if item.self %} self{% endif %}"><span class="emoji">{{ item.emoji }}</span><span class="label">{{ item.label }}</span></div>
+      {% endfor %}
+    </div>
+    {% if card.family.note %}
+    <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px;">{{ card.family.note }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if card.parts %}
+  <div class="module">
+    <div class="module-title">🧩 词由字组成</div>
+    <div class="parts">
+      {% for part in card.parts %}
+        <div class="char">{{ part }}</div>
+        {% if not loop.last %}<span class="plus">+</span>{% endif %}
+      {% endfor %}
+      <span class="plus">=</span>
+      <div class="char" style="background:var(--soft);">{{ card.subject }}</div>
+    </div>
+    {% if card.parts_note %}<div class="parts-note">{{ card.parts_note }}</div>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if card.phrases or card.sentences %}
+  <div class="module">
+    <div class="module-title">📚 词 → 短语 → 句</div>
+    <div class="ladder-step"><div class="label">词</div><div class="text big">{{ card.subject }}</div></div>
+    {% if card.phrases %}
+    <div class="ladder-step"><div class="label">短语</div><div class="text">{{ card.phrases | join(' · ') }}</div></div>
+    {% endif %}
+    {% for s in card.sentences or [] %}
+    <div class="ladder-step">
+      {% if loop.first %}<div class="label">句</div>{% endif %}
+      <div class="text">{{ s.zh }}</div>
+      {% if s.pin %}<div class="pin">{{ s.pin }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if paths.audio_files %}
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      {% for label, src in paths.audio_files.items() %}
+      <button class="btn" onclick="play('{{ src }}')">🔊 {{ card.audio_labels[label] if card.audio_labels and label in card.audio_labels else label }}</button>
+      {% endfor %}
+    </div>
+    <audio id="player" preload="none"></audio>
+    {% if card.question %}
+    <div class="question">
+      <div class="q">💬 {{ card.question.q }}</div>
+      {% if card.question.hint %}<div class="a-hint">{{ card.question.hint }}</div>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if card.parent_steps %}
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    {% for step in card.parent_steps %}
+    <div class="parent-step"><div class="num">{{ loop.index }}</div><div class="text">{{ step|safe }}</div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="module">
+    <div class="sources">
+      📚 魏智渊《0-8 岁儿童识字问题》— "词是一种概括"<br>
+      🎨 插画：{{ card.image.provider if card.image and card.image.provider else 'mflux' }} · 🔊 发音：IndexTTS-2 / Edge TTS<br>
+    </div>
+  </div>
+</div>
+
+<script>
+const player = document.getElementById('player');
+function play(src) { player.pause(); player.src = src; player.currentTime = 0; player.play().catch(e => console.error('播放失败:', e)); }
+</script>
+</body>
+</html>

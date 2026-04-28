@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八 · 字源识字卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=ZCOOL+XiaoWei&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #FBF3E5; --card: #FFFFFF; --accent: #B53A2A; --soft: #F5D8C2; --text: #3A3A3A; --muted: #8A8A8A; --border: #ECDDC5; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Noto Serif SC','ZCOOL XiaoWei',serif; padding: 16px 0; min-height: 100vh; }
+.card { max-width: 440px; margin: 0 auto; background: var(--card); border-radius: 24px; padding: 24px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.module { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed var(--border); }
+.module:last-child { border-bottom: none; margin-bottom: 0; }
+.module-title { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 12px; letter-spacing: 1px; }
+.hero { text-align: center; padding: 8px 0 16px; }
+.hero-zi { font-family: 'ZCOOL XiaoWei','Noto Serif SC',serif; font-size: 110px; color: var(--accent); line-height: 1; }
+.hero-pin { font-size: 22px; color: var(--muted); margin-top: 6px; }
+.hero-meta { font-size: 13px; margin-top: 10px; }
+.hero-meta span { background: var(--soft); padding: 3px 10px; border-radius: 12px; margin: 0 4px; }
+.illustration { text-align: center; }
+.illustration img { width: 100%; max-width: 320px; border-radius: 16px; }
+.story { background: #FFF7EB; padding: 14px; border-radius: 12px; line-height: 1.8; font-size: 15px; }
+.evolve-link { display: inline-block; padding: 8px 14px; background: var(--soft); color: var(--accent); border-radius: 14px; font-size: 13px; font-weight: 700; text-decoration: none; }
+.evolve-note { font-size: 13px; color: var(--text); margin-bottom: 10px; line-height: 1.6; }
+.journey { background: #FFF7EB; padding: 12px; border-radius: 12px; }
+.journey-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; flex-wrap: wrap; font-size: 14px; }
+.journey-row .node { background: #fff; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--border); }
+.journey-row .arrow { color: var(--muted); }
+.relation-group { margin-bottom: 14px; }
+.relation-group .name { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.relation-group .hint { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: #FFF7EB; padding: 6px 10px; border-radius: 10px; font-size: 15px; color: var(--accent); font-weight: 700; }
+.tag .pin { font-size: 11px; color: var(--muted); margin-left: 3px; }
+.ladder-step { padding: 8px 0; }
+.ladder-step .label { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+.ladder-step .text { font-size: 18px; margin-top: 4px; line-height: 1.6; }
+.ladder-step .text.big { font-size: 28px; font-weight: 700; color: var(--accent); }
+.ladder-step .pin { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { background: var(--accent); color: #fff; border: none; padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; flex: 1; min-width: 90px; }
+.btn:active { transform: scale(0.96); }
+.question { background: #FFF7EB; padding: 12px; border-radius: 12px; margin-top: 12px; }
+.question .q { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.question .a-hint { font-size: 12px; color: var(--muted); }
+.parent-step { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.parent-step .num { background: var(--accent); color: #fff; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.parent-step .text { font-size: 14px; line-height: 1.5; }
+.sources { font-size: 11px; color: var(--muted); line-height: 1.6; }
+.nav { text-align: center; margin-bottom: 12px; }
+.nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="nav"><a href="../../index.html">← 全部卡片</a></div>
+
+  <div class="module hero">
+    <div class="hero-zi">八</div>
+    <div class="hero-pin">bā</div>
+    <div class="hero-meta">
+      <span>指事</span>
+      <span>2 笔</span>
+      <span>常用第 451 位</span>
+      <span>5-7 岁</span>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-title">📖 字源故事</div>
+    <div class="story">
+      "八"最早表示<b>"分"</b>的意思——你看像不像两片东西在<b>左右分开</b>？古人画两条向外撇的笔画，表示一个东西被分成两半。后来"八"被借来当数字 8 用，但<b>分开</b>这个意思也保留在了"分"这个字里（你看"分"字上面也是个八）。
+    </div>
+  </div>
+
+  <div class="module illustration">
+    <img src="八.png" alt="八">
+  </div>
+
+  <div class="module">
+    <div class="module-title">🏛️ 字形演变（看真古字）</div>
+    <div class="evolve-note">甲骨文的"八"画成两条向外撇的线，像两半分开。今天的"八"还保留这个分开的形状。</div>
+    <a class="evolve-link" href="https://hanziyuan.net/#%E5%85%AB" target="_blank">🔗 在汉字叔叔看 八 的真古字</a>
+  </div>
+
+  <div class="module">
+    <div class="module-title">🛤️ 意义旅行</div>
+    <div class="journey">
+      <div class="journey-row">
+        <span class="node">两半分开</span><span class="arrow">→</span>
+        <span class="node">分（动作）</span><span class="arrow">→</span>
+        <span class="node">借作数字 8</span><span class="arrow">→</span>
+        <span class="node">"八"成为常用数字</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 字族 · 偏旁 · 亲戚字</div>
+
+    <div class="relation-group">
+      <div class="name">高频词族</div>
+      <div class="tag-row">
+        <span class="tag">八<span class="pin">bā</span></span>
+        <span class="tag">八岁<span class="pin">bāsuì</span></span>
+        <span class="tag">八月<span class="pin">bāyuè</span></span>
+        <span class="tag">八十<span class="pin">bāshí</span></span>
+      </div>
+    </div>
+
+    <div class="relation-group">
+      <div class="name">字源亲戚字（含"八"形的字）</div>
+      <div class="hint">这些字保留了"八"分开的意思</div>
+      <div class="tag-row">
+        <span class="tag">分<span class="pin">fēn（八+刀）</span></span>
+        <span class="tag">公<span class="pin">gōng</span></span>
+        <span class="tag">兮<span class="pin">xī</span></span>
+      </div>
+    </div>
+
+    <div class="relation-group">
+      <div class="name">易混字</div>
+      <div class="tag-row">
+        <span class="tag">人<span class="pin">rén（八两边外撇，人两边相交）</span></span>
+        <span class="tag">入<span class="pin">rù（左短右长）</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-title">📚 字 → 词 → 句</div>
+    <div class="ladder-step"><div class="label">字</div><div class="text big">八</div></div>
+    <div class="ladder-step"><div class="label">词</div><div class="text">八 · 八岁 · 八月</div></div>
+    <div class="ladder-step">
+      <div class="label">句</div>
+      <div class="text">我今年八岁。</div>
+      <div class="pin">wǒ jīnnián bā suì.</div>
+    </div>
+    <div class="ladder-step">
+      <div class="text">八月里很热。</div>
+      <div class="pin">bāyuè lǐ hěn rè.</div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      <button class="btn" onclick="play('audio/ba_eight.wav')">🔊 八</button>
+      <button class="btn" onclick="play('audio/ba_sui.wav')">🔊 八岁</button>
+      <button class="btn" onclick="play('audio/ba_yue.wav')">🔊 八月</button>
+      <button class="btn" onclick="play('audio/ba_sentence.wav')">🔊 我今年八岁</button>
+    </div>
+    <audio id="player" preload="none"></audio>
+    <div class="question">
+      <div class="q">💬 你今年几岁？是 8 岁吗？</div>
+      <div class="a-hint">提示：5、6、7、8……让孩子说出自己的年龄。</div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    <div class="parent-step"><div class="num">1</div><div class="text">伸出左右两个食指，慢慢分开，说"八，分开的样子"。</div></div>
+    <div class="parent-step"><div class="num">2</div><div class="text">数 1 到 8（用手指）：一、二、三、四、五、六、七、<b>八</b>。</div></div>
+    <div class="parent-step"><div class="num">3</div><div class="text">说三个常见词："八岁、八月、八十"，让孩子跟读。</div></div>
+    <div class="parent-step"><div class="num">4</div><div class="text">问："你几岁？" "妈妈几岁？" 比一比谁更接近 8。</div></div>
+  </div>
+
+  <div class="module">
+    <div class="sources">
+      📚 左民安《细说汉字》· 魏老师识字法<br>
+      🎨 插画：本地 mflux + FLUX.1-schnell · 🔊 发音：本地 IndexTTS-2<br>
+      🔗 真古字：<a href="https://hanziyuan.net/#%E5%85%AB" style="color:var(--muted);" target="_blank">汉字叔叔 · 八</a>
+    </div>
+  </div>
+<!-- AUTO-CROSS-LINKS-START -->
+  <div class="module">
+    <div class="module-title">🔗 相关卡片</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <a href="../../pinyin-card/output/b.html" style="background:var(--soft);color:var(--accent);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;">🔤 拼音 b</a>
+    </div>
+  </div>
+  <!-- AUTO-CROSS-LINKS-END -->
+</div>
+
+<script>
+const player = document.getElementById('player');
+function play(src) { player.pause(); player.src = src; player.currentTime = 0; player.play().catch(e => console.error('播放失败:', e)); }
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ card.subject }} · 字源识字卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #FBF3E5; --card: #FFFFFF; --accent: #B53A2A; --soft: #F5D8C2; --soft-bg: #FFF7EB; --text: #3A3A3A; --muted: #8A8A8A; --border: #ECDDC5; }
+body { font-family: 'Noto Serif SC','ZCOOL XiaoWei',serif; }
+{% include "_base_css.j2" %}
+.hero-zi { font-family: 'ZCOOL XiaoWei','Noto Serif SC',serif; font-size: 110px; color: var(--accent); line-height: 1; }
+.hero-pin { font-size: 22px; color: var(--muted); margin-top: 6px; }
+.story { background: var(--soft-bg); padding: 14px; border-radius: 12px; line-height: 1.8; font-size: 15px; }
+.story b { color: var(--accent); }
+.evolve-link { display: inline-block; padding: 8px 14px; background: var(--soft); color: var(--accent); border-radius: 14px; font-size: 13px; font-weight: 700; text-decoration: none; }
+.evolve-note { font-size: 13px; color: var(--text); margin-bottom: 10px; line-height: 1.6; }
+.journey { background: var(--soft-bg); padding: 12px; border-radius: 12px; }
+.journey-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; flex-wrap: wrap; font-size: 14px; }
+.journey-row .node { background: #fff; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--border); }
+.journey-row .arrow { color: var(--muted); }
+.relation-group { margin-bottom: 14px; }
+.relation-group .name { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.relation-group .hint { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: var(--soft-bg); padding: 6px 10px; border-radius: 10px; font-size: 15px; color: var(--accent); font-weight: 700; }
+.tag .pin { font-size: 11px; color: var(--muted); margin-left: 3px; }
+.ladder-step { padding: 8px 0; }
+.ladder-step .label { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+.ladder-step .text { font-size: 18px; margin-top: 4px; line-height: 1.6; }
+.ladder-step .text.big { font-size: 28px; font-weight: 700; color: var(--accent); }
+.ladder-step .pin { font-size: 12px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="nav"><a href="../../index.html">← 全部卡片</a></div>
+
+  <div class="module hero">
+    <div class="hero-zi">{{ card.subject }}</div>
+    {% if card.pinyin %}<div class="hero-pin">{{ card.pinyin }}</div>{% endif %}
+    <div class="hero-meta">
+      {% if card.character_type %}<span>{{ card.character_type }}</span>{% endif %}
+      {% if card.strokes %}<span>{{ card.strokes }} 笔</span>{% endif %}
+      {% if card.frequency_rank %}<span>常用第 {{ card.frequency_rank }} 位</span>{% endif %}
+      <span>{{ card.age_band or '5-7' }} 岁</span>
+    </div>
+  </div>
+
+  {% if card.story %}
+  <div class="module">
+    <div class="module-title">📖 字源故事</div>
+    <div class="story">{{ card.story|safe }}</div>
+  </div>
+  {% endif %}
+
+  {% if paths.image_path %}
+  <div class="module illustration">
+    <img src="{{ paths.image_path }}" alt="{{ card.subject }}">
+  </div>
+  {% endif %}
+
+  {% if card.evolve_note %}
+  <div class="module">
+    <div class="module-title">🏛️ 字形演变（看真古字）</div>
+    <div class="evolve-note">{{ card.evolve_note|safe }}</div>
+    {% if card.hanziyuan_url %}
+    <a class="evolve-link" href="{{ card.hanziyuan_url }}" target="_blank">🔗 在汉字叔叔看 {{ card.subject }} 的真古字</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if card.journey %}
+  <div class="module">
+    <div class="module-title">🛤️ 意义旅行</div>
+    <div class="journey">
+      <div class="journey-row">
+        {% for node in card.journey %}
+          <span class="node">{{ node }}</span>
+          {% if not loop.last %}<span class="arrow">→</span>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if card.relations %}
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 字族 · 偏旁 · 亲戚字</div>
+    {% for group in card.relations %}
+    <div class="relation-group">
+      <div class="name">{{ group.name }}</div>
+      {% if group.hint %}<div class="hint">{{ group.hint }}</div>{% endif %}
+      <div class="tag-row">
+        {% for item in group.items %}
+        <span class="tag">{{ item.char }}{% if item.note %}<span class="pin">{{ item.note }}</span>{% endif %}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if card.words or card.sentences %}
+  <div class="module">
+    <div class="module-title">📚 字 → 词 → 句</div>
+    <div class="ladder-step"><div class="label">字</div><div class="text big">{{ card.subject }}</div></div>
+    {% if card.words %}
+    <div class="ladder-step"><div class="label">词</div><div class="text">{{ card.words | join(' · ') }}</div></div>
+    {% endif %}
+    {% for s in card.sentences or [] %}
+    <div class="ladder-step">
+      {% if loop.first %}<div class="label">句</div>{% endif %}
+      <div class="text">{{ s.zh }}</div>
+      {% if s.pin %}<div class="pin">{{ s.pin }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if paths.audio_files %}
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      {% for label, src in paths.audio_files.items() %}
+      <button class="btn" onclick="play('{{ src }}')">🔊 {{ card.audio_labels[label] if card.audio_labels and label in card.audio_labels else label }}</button>
+      {% endfor %}
+    </div>
+    <audio id="player" preload="none"></audio>
+    {% if card.question %}
+    <div class="question">
+      <div class="q">💬 {{ card.question.q }}</div>
+      {% if card.question.hint %}<div class="a-hint">{{ card.question.hint }}</div>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if card.parent_steps %}
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    {% for step in card.parent_steps %}
+    <div class="parent-step"><div class="num">{{ loop.index }}</div><div class="text">{{ step|safe }}</div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="module">
+    <div class="sources">
+      📚 左民安《细说汉字》· 魏老师识字法<br>
+      🎨 插画：{{ card.image.provider if card.image and card.image.provider else 'mflux + FLUX.1-schnell' }} · 🔊 发音：IndexTTS-2 / Edge TTS<br>
+      {% if card.hanziyuan_url %}🔗 真古字：<a href="{{ card.hanziyuan_url }}" style="color:var(--muted);" target="_blank">汉字叔叔 · {{ card.subject }}</a>{% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+const player = document.getElementById('player');
+function play(src) { player.pause(); player.src = src; player.currentTime = 0; player.play().catch(e => console.error('播放失败:', e)); }
+</script>
+</body>
+</html>

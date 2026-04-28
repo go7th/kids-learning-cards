@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ card.subject }} · 拼音学习卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #FFF5E8; --card: #FFFFFF; --accent: #F08C3F; --soft: #FBD9A8; --soft-bg: #FFF3E0; --text: #3A3A3A; --muted: #8A8A8A; --border: #F0E0C8; }
+body { font-family: 'Noto Serif SC','Quicksand',sans-serif; }
+{% include "_base_css.j2" %}
+.hero-letter { font-family: 'Quicksand', sans-serif; font-size: 80px; font-weight: 700; color: var(--accent); }
+.four-line { width: 200px; height: 120px; margin: 0 auto 12px; }
+.four-line-caption { text-align:center; font-size:12px; color:var(--muted); }
+.mnemonic { background: var(--soft-bg); padding: 14px; border-radius: 12px; text-align: center; }
+.mnemonic .text { font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.mnemonic .hint { font-size: 12px; color: var(--muted); }
+.combo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.combo-item { background: var(--soft-bg); padding: 12px; border-radius: 12px; text-align: center; }
+.combo-item .pin { font-size: 22px; font-weight: 700; color: var(--accent); }
+.combo-item .ch { font-size: 16px; margin-top: 4px; }
+.combo-item .small { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.example { background: var(--soft-bg); padding: 12px; border-radius: 12px; margin-top: 8px; }
+.example .ch { font-size: 22px; font-weight: 700; color: var(--accent); }
+.example .pin { font-size: 14px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="nav"><a href="../../index.html">← 全部卡片</a></div>
+
+  <div class="module hero">
+    <div class="hero-letter">{{ card.subject }}</div>
+    <div class="hero-meta">
+      {% if card.pinyin_type %}<span>{{ card.pinyin_type }}</span>{% endif %}
+      {% if card.order %}<span>第 {{ card.order }} 个</span>{% endif %}
+      <span>{{ card.age_band or '5-7' }} 岁</span>
+    </div>
+  </div>
+
+  {% if card.cell %}
+  <div class="module">
+    <div class="module-title">📐 四线三格写法</div>
+    <svg class="four-line" viewBox="0 0 200 120">
+      <line x1="0" y1="20" x2="200" y2="20" stroke="#E85A4F" stroke-width="1.2"/>
+      <line x1="0" y1="50" x2="200" y2="50" stroke="#E85A4F" stroke-width="1.2"/>
+      <line x1="0" y1="80" x2="200" y2="80" stroke="#E85A4F" stroke-width="1.2"/>
+      <line x1="0" y1="110" x2="200" y2="110" stroke="#E85A4F" stroke-width="1.2"/>
+      <text x="100" y="82" font-family="Quicksand, sans-serif" font-size="64" font-weight="700"
+            fill="#F08C3F" text-anchor="middle">{{ card.subject }}</text>
+    </svg>
+    <div class="four-line-caption">{{ card.subject }} 占 <b>{{ card.cell }}格</b>{% if card.cell_note %}，{{ card.cell_note }}{% endif %}</div>
+  </div>
+  {% endif %}
+
+  {% if card.mnemonic %}
+  <div class="module">
+    <div class="module-title">🎵 发音口诀</div>
+    <div class="mnemonic">
+      <div class="text">{{ card.mnemonic.text }}</div>
+      {% if card.mnemonic.hint %}<div class="hint">{{ card.mnemonic.hint }}</div>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if card.combos %}
+  <div class="module">
+    <div class="module-title">🔤 拼读组合</div>
+    <div class="combo-grid">
+      {% for c in card.combos %}
+      <div class="combo-item">
+        <div class="pin">{{ c.pin }}</div>
+        <div class="ch">{{ c.ch }}</div>
+        {% if c.note %}<div class="small">{{ c.note }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if card.example %}
+  <div class="module">
+    <div class="module-title">📖 字 → 词 → 句</div>
+    <div class="example">
+      <div class="ch">{{ card.example.ch }}{% if card.example.pin %} ({{ card.example.pin }}){% endif %}</div>
+      {% if card.example.usage %}<div class="pin">{{ card.example.usage }}</div>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if paths.audio_files %}
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      {% for label, src in paths.audio_files.items() %}
+      <button class="btn" onclick="play('{{ src }}')">🔊 {{ card.audio_labels[label] if card.audio_labels and label in card.audio_labels else label }}</button>
+      {% endfor %}
+    </div>
+    <audio id="player" preload="none"></audio>
+    {% if card.question %}
+    <div class="question">
+      <div class="q">💬 {{ card.question.q }}</div>
+      {% if card.question.hint %}<div class="a-hint">{{ card.question.hint }}</div>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if card.parent_steps %}
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    {% for step in card.parent_steps %}
+    <div class="parent-step"><div class="num">{{ loop.index }}</div><div class="text">{{ step|safe }}</div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="module">
+    <div class="sources">
+      📚 人教版一年级上册拼音 · 5-7 岁认知发展<br>
+      🔊 发音：IndexTTS-2 / Edge TTS · 🎨 插画：{{ card.image.provider if card.image and card.image.provider else '无' }}<br>
+    </div>
+  </div>
+</div>
+
+<script>
+const player = document.getElementById('player');
+function play(src) { player.pause(); player.src = src; player.currentTime = 0; player.play().catch(e => console.error('播放失败:', e)); }
+</script>
+</body>
+</html>

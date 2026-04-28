@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>苹果 · 词语卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4FBE8;
+  --card: #FFFFFF;
+  --accent: #6BAE3A;
+  --soft: #D6EBB6;
+  --text: #3A3A3A;
+  --muted: #8A8A8A;
+  --border: #E0EDC9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Noto Serif SC','Quicksand',sans-serif; padding: 16px 0; min-height: 100vh; }
+.card { max-width: 440px; margin: 0 auto; background: var(--card); border-radius: 24px; padding: 24px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.module { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed var(--border); }
+.module:last-child { border-bottom: none; margin-bottom: 0; }
+.module-title { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 12px; letter-spacing: 1px; }
+
+.hero { text-align: center; padding: 8px 0 16px; }
+.hero-word { font-size: 60px; font-weight: 700; color: var(--accent); letter-spacing: 4px; line-height: 1; }
+.hero-pin { font-size: 20px; color: var(--muted); margin-top: 8px; letter-spacing: 4px; }
+.hero-meta { font-size: 13px; margin-top: 10px; }
+.hero-meta span { background: var(--soft); padding: 3px 10px; border-radius: 12px; margin: 0 4px; }
+
+.illustration { text-align: center; }
+.illustration img { width: 100%; max-width: 320px; border-radius: 16px; }
+
+.concept { background: #F1F8DD; padding: 14px; border-radius: 12px; line-height: 1.8; font-size: 15px; }
+.concept b { color: var(--accent); }
+
+.family-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.family-item { background: #F1F8DD; padding: 10px 4px; border-radius: 10px; text-align: center; }
+.family-item .emoji { font-size: 28px; display: block; }
+.family-item .label { font-size: 13px; color: var(--text); margin-top: 4px; font-weight: 700; }
+.family-item.self { background: var(--soft); }
+
+.parts { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.parts .char { font-size: 32px; font-weight: 700; color: var(--accent); background: #F1F8DD; min-width: 64px; height: 64px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap; }
+.parts .char a { color: inherit; text-decoration: none; }
+.parts .plus { font-size: 24px; color: var(--muted); }
+.parts-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+.ladder-step { padding: 8px 0; }
+.ladder-step .label { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+.ladder-step .text { font-size: 18px; margin-top: 4px; line-height: 1.6; }
+.ladder-step .text.big { font-size: 28px; font-weight: 700; color: var(--accent); }
+.ladder-step .pin { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { background: var(--accent); color: #fff; border: none; padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; flex: 1; min-width: 90px; }
+.btn:active { transform: scale(0.96); }
+.question { background: #F1F8DD; padding: 12px; border-radius: 12px; margin-top: 12px; }
+.question .q { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.question .a-hint { font-size: 12px; color: var(--muted); }
+
+.parent-step { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.parent-step .num { background: var(--accent); color: #fff; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.parent-step .text { font-size: 14px; line-height: 1.5; }
+
+.sources { font-size: 11px; color: var(--muted); line-height: 1.6; }
+.nav { text-align: center; margin-bottom: 12px; }
+.nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="nav"><a href="../../index.html">← 全部卡片</a></div>
+
+  <!-- M1. Hero -->
+  <div class="module hero">
+    <div class="hero-word">苹果</div>
+    <div class="hero-pin">píngguǒ</div>
+    <div class="hero-meta">
+      <span>名词</span>
+      <span>具象</span>
+      <span>水果</span>
+      <span>5-7 岁</span>
+    </div>
+  </div>
+
+  <!-- M2. AI 插画（概括画面） -->
+  <div class="module illustration">
+    <img src="苹果.png" alt="苹果">
+  </div>
+
+  <!-- M3. 词义画面 -->
+  <div class="module">
+    <div class="module-title">💡 词义画面</div>
+    <div class="concept">
+      苹果是一种<b>水果</b>，圆圆的，里面有<b>苹果核</b>。可以是<b>红</b>的、<b>绿</b>的、<b>黄</b>的，大的小的都行——只要是这种圆圆甜甜的果子，都叫苹果。
+    </div>
+  </div>
+
+  <!-- M4. 同类词族 -->
+  <div class="module">
+    <div class="module-title">🍎 水果家族</div>
+    <div class="family-grid">
+      <div class="family-item self"><span class="emoji">🍎</span><span class="label">苹果</span></div>
+      <div class="family-item"><span class="emoji">🍌</span><span class="label">香蕉</span></div>
+      <div class="family-item"><span class="emoji">🍊</span><span class="label">橘子</span></div>
+      <div class="family-item"><span class="emoji">🍇</span><span class="label">葡萄</span></div>
+      <div class="family-item"><span class="emoji">🍉</span><span class="label">西瓜</span></div>
+    </div>
+    <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px;">
+      它们都是水果——圆圆的、甜甜的、可以吃。
+    </div>
+  </div>
+
+  <!-- M5. 词与字 -->
+  <div class="module">
+    <div class="module-title">🧩 词由字组成</div>
+    <div class="parts">
+      <div class="char">苹</div>
+      <span class="plus">+</span>
+      <div class="char">果</div>
+      <span class="plus">=</span>
+      <div class="char" style="background:var(--soft);">苹果</div>
+    </div>
+    <div class="parts-note">"果" 是水果的"果"。下次见到 苹X 或 X果，可能是另一种水果哦。</div>
+  </div>
+
+  <!-- M6. 词 → 短语 → 句 -->
+  <div class="module">
+    <div class="module-title">📚 词 → 短语 → 句</div>
+    <div class="ladder-step"><div class="label">词</div><div class="text big">苹果</div></div>
+    <div class="ladder-step">
+      <div class="label">短语</div>
+      <div class="text">红苹果 · 一个苹果 · 大苹果</div>
+    </div>
+    <div class="ladder-step">
+      <div class="label">句</div>
+      <div class="text">妈妈买了一个红苹果。</div>
+      <div class="pin">māma mǎi le yí ge hóng píngguǒ.</div>
+    </div>
+    <div class="ladder-step">
+      <div class="text">我喜欢吃苹果。</div>
+      <div class="pin">wǒ xǐhuan chī píngguǒ.</div>
+    </div>
+  </div>
+
+  <!-- M7. 听我读 / 跟着读 -->
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      <button class="btn" onclick="play('audio/pingguo.wav')">🔊 苹果</button>
+      <button class="btn" onclick="play('audio/hong_pingguo.wav')">🔊 红苹果</button>
+      <button class="btn" onclick="play('audio/chi_pingguo.wav')">🔊 吃苹果</button>
+    </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="btn" onclick="play('audio/fruit_family.wav')">🔊 水果家族</button>
+      <button class="btn" onclick="play('audio/sentence.wav')">🔊 句子</button>
+    </div>
+    <audio id="player" preload="none"></audio>
+    <div class="question">
+      <div class="q">💬 你最喜欢吃什么颜色的苹果？</div>
+      <div class="a-hint">提示：红的 / 绿的 / 黄的，或者你最爱的口味。</div>
+    </div>
+  </div>
+
+  <!-- M8. 亲子互动 -->
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    <div class="parent-step"><div class="num">1</div><div class="text">指着图说："看，三个苹果。颜色不一样，但都叫苹果。"</div></div>
+    <div class="parent-step"><div class="num">2</div><div class="text">问："为什么它们都叫苹果？"（答：圆圆的、能吃、有苹果核）</div></div>
+    <div class="parent-step"><div class="num">3</div><div class="text">在厨房 / 超市指一指真的苹果，说"这也是苹果"。</div></div>
+    <div class="parent-step"><div class="num">4</div><div class="text">数一下家里有几种水果，让孩子说出名字（苹果、香蕉…）。</div></div>
+  </div>
+
+  <!-- M9. 来源 -->
+  <div class="module">
+    <div class="sources">
+      📚 魏智渊《0-8 岁儿童识字问题》— "词是一种概括"<br>
+      🎨 插画：本地 mflux + FLUX.1-schnell · 🔊 发音：本地 IndexTTS-2
+    </div>
+  </div>
+
+<!-- AUTO-CROSS-LINKS-START -->
+  <div class="module">
+    <div class="module-title">🔗 相关卡片</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <a href="../../english-card/output/apple.html" style="background:var(--soft);color:var(--accent);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;">📕 英语 apple</a>
+    </div>
+  </div>
+  <!-- AUTO-CROSS-LINKS-END -->
+</div>
+
+<script>
+const player = document.getElementById('player');
+function play(src) {
+  player.pause(); player.src = src; player.currentTime = 0;
+  player.play().catch(e => console.error('播放失败:', e));
+}
+</script>
+</body>
+</html>

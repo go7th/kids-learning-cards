@@ -1,0 +1,24 @@
+{# Shared CSS variables + base styles. Each template includes this and overrides --accent etc. #}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); padding: 16px 0; min-height: 100vh; }
+.card { max-width: 440px; margin: 0 auto; background: var(--card); border-radius: 24px; padding: 24px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.module { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed var(--border); }
+.module:last-child { border-bottom: none; margin-bottom: 0; }
+.module-title { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 12px; letter-spacing: 1px; }
+.hero { text-align: center; padding: 8px 0 16px; }
+.hero-meta { font-size: 13px; margin-top: 10px; }
+.hero-meta span { background: var(--soft); padding: 3px 10px; border-radius: 12px; margin: 0 4px; }
+.illustration { text-align: center; }
+.illustration img { width: 100%; max-width: 340px; border-radius: 16px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { background: var(--accent); color: #fff; border: none; padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; flex: 1; min-width: 90px; }
+.btn:active { transform: scale(0.96); }
+.parent-step { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.parent-step .num { background: var(--accent); color: #fff; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.parent-step .text { font-size: 14px; line-height: 1.5; }
+.sources { font-size: 11px; color: var(--muted); line-height: 1.6; }
+.nav { text-align: center; margin-bottom: 12px; }
+.nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+.question { background: var(--soft-bg); padding: 12px; border-radius: 12px; margin-top: 12px; }
+.question .q { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.question .a-hint { font-size: 12px; color: var(--muted); }

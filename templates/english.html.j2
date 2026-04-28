@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ card.subject }} · 英语学习卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #FFF8E7; --card: #FFFFFF; --accent: #E85A4F; --soft: #F8C8A8; --soft-bg: #FFF3E0; --text: #3A3A3A; --muted: #8A8A8A; --border: #F0E0C8; }
+body { font-family: 'Quicksand','Noto Serif SC',sans-serif; }
+{% include "_base_css.j2" %}
+.module-title { text-transform: uppercase; }
+.hero-word { font-size: 56px; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+.hero-ipa { font-size: 18px; color: var(--muted); margin-top: 6px; font-family: 'Times New Roman', serif; }
+.phonics-row { display: flex; justify-content: center; gap: 6px; margin: 8px 0; }
+.phoneme { background: var(--soft-bg); border: 2px dashed var(--soft); padding: 10px 14px; border-radius: 10px; text-align: center; min-width: 48px; }
+.phoneme .letter { font-size: 28px; font-weight: 700; color: var(--accent); }
+.phoneme .ipa { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.family-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.family-item { background: var(--soft-bg); padding: 10px 6px; border-radius: 10px; text-align: center; font-weight: 700; }
+.family-item .emoji { display: block; font-size: 22px; margin-bottom: 4px; }
+.ladder-step { padding: 10px 0; }
+.ladder-step .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.ladder-step .text { font-size: 18px; margin-top: 4px; }
+.ladder-step .text.big { font-size: 24px; font-weight: 700; color: var(--accent); }
+.ladder-step .zh { font-size: 12px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="nav"><a href="../../index.html">← 全部卡片</a></div>
+
+  <div class="module hero">
+    <div class="hero-word">{{ card.subject }}</div>
+    {% if card.ipa %}<div class="hero-ipa">{{ card.ipa }}</div>{% endif %}
+    <div class="hero-meta">
+      {% if card.pos %}<span>{{ card.pos }}</span>{% endif %}
+      {% if card.zh %}<span>{{ card.zh }}</span>{% endif %}
+      <span>{{ card.age_band or '5-7' }} 岁</span>
+    </div>
+  </div>
+
+  {% if paths.image_path %}
+  <div class="module illustration">
+    <img src="{{ paths.image_path }}" alt="{{ card.subject }}">
+  </div>
+  {% endif %}
+
+  {% if card.phonics %}
+  <div class="module">
+    <div class="module-title">🔤 Phonics 自然拼读</div>
+    <div class="phonics-row">
+      {% for p in card.phonics %}
+      <div class="phoneme"><div class="letter">{{ p.letter }}</div><div class="ipa">{{ p.ipa }}</div></div>
+      {% endfor %}
+    </div>
+    {% if card.phonics_note %}
+    <div style="text-align:center;font-size:13px;color:var(--muted);margin-top:8px;">{{ card.phonics_note|safe }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if card.family and card.family.words %}
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 Word Family{% if card.family.rime %} 同 {{ card.family.rime }} 族{% endif %}</div>
+    <div class="family-grid">
+      {% for w in card.family.words %}
+      <div class="family-item"><span class="emoji">{{ w.emoji }}</span>{{ w.word }}</div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="module">
+    <div class="module-title">📖 Word → Phrase → Sentence</div>
+    <div class="ladder-step"><div class="label">Word</div><div class="text big">{{ card.subject }}</div></div>
+    {% if card.phrase %}
+    <div class="ladder-step">
+      <div class="label">Phrase</div>
+      <div class="text">{{ card.phrase }}</div>
+      {% if card.phrase_zh %}<div class="zh">{{ card.phrase_zh }}</div>{% endif %}
+    </div>
+    {% endif %}
+    {% if card.sentence %}
+    <div class="ladder-step">
+      <div class="label">Sentence</div>
+      <div class="text">{{ card.sentence }}</div>
+      {% if card.sentence_zh %}<div class="zh">{{ card.sentence_zh }}</div>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  {% if paths.audio_files %}
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      {% for label, src in paths.audio_files.items() %}
+      <button class="btn" onclick="play('{{ src }}')">🔊 {{ ({'word':'听单词','phrase':'听短语','sentence':'听句子'}[label]) if label in ['word','phrase','sentence'] else label }}</button>
+      {% endfor %}
+    </div>
+    <audio id="player" preload="none"></audio>
+    {% if card.question %}
+    <div class="question">
+      <div class="q">💬 {{ card.question.en }}</div>
+      {% if card.question.zh %}<div class="a-hint">{{ card.question.zh }}</div>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if card.parent_steps %}
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    {% for step in card.parent_steps %}
+    <div class="parent-step"><div class="num">{{ loop.index }}</div><div class="text">{{ step|safe }}</div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="module">
+    <div class="sources">
+      📚 自然拼读法 · 5-7 岁认知发展规律<br>
+      🎨 插画：{{ card.image.provider if card.image and card.image.provider else 'mflux + FLUX.1-schnell' }} · 🔊 发音：IndexTTS-2 / Edge TTS
+    </div>
+  </div>
+</div>
+
+<script>
+const player = document.getElementById('player');
+function play(src) { player.pause(); player.src = src; player.currentTime = 0; player.play().catch(e => console.error('播放失败:', e)); }
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>b · 拼音学习卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFF5E8;
+  --card: #FFFFFF;
+  --accent: #F08C3F;
+  --soft: #FBD9A8;
+  --text: #3A3A3A;
+  --muted: #8A8A8A;
+  --border: #F0E0C8;
+  --line: #E85A4F;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Noto Serif SC','Quicksand',sans-serif; padding: 16px 0; min-height: 100vh; }
+.card { max-width: 440px; margin: 0 auto; background: var(--card); border-radius: 24px; padding: 24px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.module { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed var(--border); }
+.module:last-child { border-bottom: none; margin-bottom: 0; }
+.module-title { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 12px; letter-spacing: 1px; }
+
+.hero { text-align: center; padding: 8px 0 16px; }
+.hero-letter { font-family: 'Quicksand', sans-serif; font-size: 80px; font-weight: 700; color: var(--accent); }
+.hero-meta { font-size: 13px; margin-top: 8px; }
+.hero-meta span { background: var(--soft); padding: 3px 10px; border-radius: 12px; margin: 0 4px; }
+
+/* 四线三格 */
+.four-line { width: 200px; height: 120px; margin: 0 auto 12px; }
+.four-line-caption { text-align:center; font-size:12px; color:var(--muted); }
+
+.mnemonic { background: #FFF3E0; padding: 14px; border-radius: 12px; text-align: center; }
+.mnemonic .text { font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.mnemonic .hint { font-size: 12px; color: var(--muted); }
+
+.combo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.combo-item { background: #FFF3E0; padding: 12px; border-radius: 12px; text-align: center; }
+.combo-item .pin { font-size: 22px; font-weight: 700; color: var(--accent); }
+.combo-item .ch { font-size: 16px; margin-top: 4px; }
+.combo-item .small { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.example { background: #FFF3E0; padding: 12px; border-radius: 12px; margin-top: 8px; }
+.example .ch { font-size: 22px; font-weight: 700; color: var(--accent); }
+.example .pin { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { background: var(--accent); color: #fff; border: none; padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; flex: 1; min-width: 90px; }
+.btn:active { transform: scale(0.96); }
+.question { background: #FFF3E0; padding: 12px; border-radius: 12px; margin-top: 12px; }
+.question .q { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.question .a-hint { font-size: 12px; color: var(--muted); }
+
+.parent-step { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.parent-step .num { background: var(--accent); color: #fff; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.parent-step .text { font-size: 14px; line-height: 1.5; }
+
+.sources { font-size: 11px; color: var(--muted); line-height: 1.6; }
+.nav { text-align: center; margin-bottom: 12px; }
+.nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="nav"><a href="../../index.html">← 全部卡片</a></div>
+
+  <!-- M1. Hero -->
+  <div class="module hero">
+    <div class="hero-letter">b</div>
+    <div class="hero-meta">
+      <span>声母</span>
+      <span>第 1 个</span>
+      <span>5-7 岁</span>
+    </div>
+  </div>
+
+  <!-- M2. 四线三格 -->
+  <div class="module">
+    <div class="module-title">📐 四线三格写法</div>
+    <svg class="four-line" viewBox="0 0 200 120">
+      <!-- 4 horizontal lines -->
+      <line x1="0" y1="20" x2="200" y2="20" stroke="#E85A4F" stroke-width="1.2"/>
+      <line x1="0" y1="50" x2="200" y2="50" stroke="#E85A4F" stroke-width="1.2"/>
+      <line x1="0" y1="80" x2="200" y2="80" stroke="#E85A4F" stroke-width="1.2"/>
+      <line x1="0" y1="110" x2="200" y2="110" stroke="#E85A4F" stroke-width="1.2"/>
+      <!-- letter b: 占中上格（顶到上格底=50, 底到中格底=80）→ 这里画占上中两格 -->
+      <text x="100" y="82" font-family="Quicksand, sans-serif" font-size="64" font-weight="700"
+            fill="#F08C3F" text-anchor="middle">b</text>
+    </svg>
+    <div class="four-line-caption">b 占 <b>中上格</b>，竖在上格中间，圆圈坐在中格里</div>
+  </div>
+
+  <!-- M3. 发音口诀 -->
+  <div class="module">
+    <div class="module-title">🎵 发音口诀</div>
+    <div class="mnemonic">
+      <div class="text">右下半圆 b b b</div>
+      <div class="hint">嘴唇先闭住，再爆破出气，本音短：玻 / pɔ̌ /</div>
+    </div>
+  </div>
+
+  <!-- M4. 拼读组合 -->
+  <div class="module">
+    <div class="module-title">🔤 拼读组合（声母+韵母）</div>
+    <div class="combo-grid">
+      <div class="combo-item"><div class="pin">b + a → bā</div><div class="ch">八</div><div class="small">数字 8</div></div>
+      <div class="combo-item"><div class="pin">b + i → bǐ</div><div class="ch">笔</div><div class="small">写字的笔</div></div>
+      <div class="combo-item"><div class="pin">b + a → bà</div><div class="ch">爸</div><div class="small">爸爸</div></div>
+      <div class="combo-item"><div class="pin">b + o → bō</div><div class="ch">波</div><div class="small">水波</div></div>
+    </div>
+  </div>
+
+  <!-- M5. 常用字 + 句子 -->
+  <div class="module">
+    <div class="module-title">📖 字 → 词 → 句</div>
+    <div class="example"><div class="ch">爸 (bà)</div><div class="pin">爸爸 → 我爱爸爸。</div></div>
+  </div>
+
+  <!-- M6. 听我读 / 跟着读 -->
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      <button class="btn" onclick="play('audio/b_sound.wav')">🔊 b 本音</button>
+      <button class="btn" onclick="play('audio/ba.wav')">🔊 八</button>
+      <button class="btn" onclick="play('audio/baba.wav')">🔊 爸爸</button>
+      <button class="btn" onclick="play('audio/b_sentence.wav')">🔊 句子</button>
+    </div>
+    <audio id="player" preload="none"></audio>
+    <div class="question">
+      <div class="q">💬 想一想，你认识哪些 b 开头的词？</div>
+      <div class="a-hint">提示：白菜、宝宝、玩具/笔/爸爸……</div>
+    </div>
+  </div>
+
+  <!-- M7. 亲子互动 -->
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    <div class="parent-step"><div class="num">1</div><div class="text">说口诀「右下半圆 b b b」，让孩子看你嘴唇先闭、再放开。</div></div>
+    <div class="parent-step"><div class="num">2</div><div class="text">在四线三格上手指描一遍 b 的占格。</div></div>
+    <div class="parent-step"><div class="num">3</div><div class="text">在家里指出 5 个 b 开头的物体（笔、白菜、玻璃……）。</div></div>
+    <div class="parent-step"><div class="num">4</div><div class="text">睡前一起说："爸爸晚安"。</div></div>
+  </div>
+
+  <div class="module">
+    <div class="sources">
+      📚 人教版一年级上册拼音 · 5-7 岁认知发展<br>
+      🔊 发音：本地 IndexTTS-2 声音克隆
+    </div>
+  </div>
+
+<!-- AUTO-CROSS-LINKS-START -->
+  <div class="module">
+    <div class="module-title">🔗 相关卡片</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <a href="../../hanzi-card/output/八.html" style="background:var(--soft);color:var(--accent);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;">🀄 识字 八</a>
+    </div>
+  </div>
+  <!-- AUTO-CROSS-LINKS-END -->
+</div>
+
+<script>
+const player = document.getElementById('player');
+function play(src) {
+  player.pause(); player.src = src; player.currentTime = 0;
+  player.play().catch(e => console.error('播放失败:', e));
+}
+</script>
+</body>
+</html>

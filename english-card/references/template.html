@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{WORD}} · 英语学习卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFF8E7;
+  --card: #FFFFFF;
+  --accent: #E85A4F;
+  --soft: #F8C8A8;
+  --text: #3A3A3A;
+  --muted: #8A8A8A;
+  --border: #F0E0C8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Quicksand', 'Noto Serif SC', sans-serif;
+  padding: 16px 0;
+  min-height: 100vh;
+}
+.card {
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+.module { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); }
+.module:last-child { border-bottom: none; margin-bottom: 0; }
+.module-title {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Hero */
+.hero { text-align: center; padding: 8px 0 16px; }
+.hero-word { font-size: 56px; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+.hero-ipa { font-size: 18px; color: var(--muted); margin-top: 6px; font-family: 'Times New Roman', serif; }
+.hero-meta { font-size: 14px; color: var(--text); margin-top: 8px; }
+.hero-meta span { background: var(--soft); padding: 3px 10px; border-radius: 12px; margin: 0 4px; }
+
+/* Image */
+.illustration { text-align: center; }
+.illustration img { width: 100%; max-width: 360px; border-radius: 16px; }
+.emoji-fallback { font-size: 120px; }
+
+/* Phonics */
+.phonics-row { display: flex; justify-content: center; gap: 6px; margin: 8px 0; }
+.phoneme { background: #FFF3E0; border: 2px dashed var(--soft); padding: 10px 14px; border-radius: 10px; text-align: center; min-width: 48px; }
+.phoneme .letter { font-size: 28px; font-weight: 700; color: var(--accent); }
+.phoneme .ipa { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.sight-word-tag { background: var(--accent); color: #fff; padding: 6px 14px; border-radius: 16px; font-size: 13px; display: inline-block; }
+
+/* Word family */
+.family-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.family-item { background: #FFF3E0; padding: 10px 6px; border-radius: 10px; text-align: center; font-weight: 700; color: var(--text); }
+.family-item .emoji { display: block; font-size: 22px; margin-bottom: 4px; }
+
+/* Reading ladder */
+.ladder-step { padding: 10px 0; }
+.ladder-step .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.ladder-step .text { font-size: 18px; color: var(--text); margin-top: 4px; }
+.ladder-step .text.big { font-size: 24px; font-weight: 700; color: var(--accent); }
+.ladder-step .zh { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Listen */
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  background: var(--accent); color: #fff; border: none; padding: 10px 14px;
+  border-radius: 14px; font-size: 14px; font-weight: 700; font-family: inherit;
+  cursor: pointer; flex: 1; min-width: 100px;
+}
+.btn:active { transform: scale(0.96); }
+.btn.secondary { background: var(--soft); color: var(--accent); }
+.question { background: #FFF3E0; padding: 12px; border-radius: 12px; margin-top: 12px; }
+.question .q { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.question .a-hint { font-size: 12px; color: var(--muted); }
+
+/* Parent */
+.parent-step { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
+.parent-step .num { background: var(--accent); color: #fff; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.parent-step .text { font-size: 14px; line-height: 1.5; }
+
+/* Sources */
+.sources { font-size: 11px; color: var(--muted); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- M1. Hero -->
+  <div class="module hero">
+    <div class="hero-word">{{WORD}}</div>
+    <div class="hero-ipa">{{IPA}}</div>
+    <div class="hero-meta">
+      <span>{{POS}}</span>
+      <span>{{ZH_MEANING}}</span>
+      <span>{{AGE_BAND}}</span>
+    </div>
+  </div>
+
+  <!-- M2. Illustration -->
+  <div class="module illustration">
+    <img src="{{IMAGE_PATH}}" alt="{{WORD}}">
+  </div>
+
+  <!-- M3. Phonics breakdown -->
+  <div class="module">
+    <div class="module-title">🔤 Phonics 自然拼读</div>
+    <div class="phonics-row">
+      <!-- repeat per phoneme -->
+      <!-- <div class="phoneme"><div class="letter">a</div><div class="ipa">/æ/</div></div> -->
+      {{PHONICS_HTML}}
+    </div>
+  </div>
+
+  <!-- M4. Word family -->
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 Word Family 同音族</div>
+    <div class="family-grid">
+      <!-- <div class="family-item"><span class="emoji">🐱</span>cat</div> -->
+      {{FAMILY_HTML}}
+    </div>
+  </div>
+
+  <!-- M5. Reading ladder -->
+  <div class="module">
+    <div class="module-title">📖 Word → Phrase → Sentence</div>
+    <div class="ladder-step">
+      <div class="label">Word</div>
+      <div class="text big">{{WORD}}</div>
+    </div>
+    <div class="ladder-step">
+      <div class="label">Phrase</div>
+      <div class="text">{{PHRASE}}</div>
+      <div class="zh">{{PHRASE_ZH}}</div>
+    </div>
+    <div class="ladder-step">
+      <div class="label">Sentence</div>
+      <div class="text">{{SENTENCE}}</div>
+      <div class="zh">{{SENTENCE_ZH}}</div>
+    </div>
+  </div>
+
+  <!-- M6. Listen & Read -->
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      <button class="btn" onclick="speak('{{WORD}}')">听单词</button>
+      <button class="btn" onclick="speak('{{PHRASE}}')">听短语</button>
+      <button class="btn" onclick="speak('{{SENTENCE}}')">听句子</button>
+    </div>
+    <div class="question">
+      <div class="q">💬 {{QUESTION_EN}}</div>
+      <div class="a-hint">{{QUESTION_ZH}}</div>
+    </div>
+  </div>
+
+  <!-- M7. Parent activity -->
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    {{PARENT_STEPS_HTML}}
+  </div>
+
+  <!-- M8. Sources -->
+  <div class="module">
+    <div class="sources">
+      📚 自然拼读法 · 5-7 岁认知发展规律<br>
+      🎨 插画：本地 mflux + FLUX.1-schnell（MLX）
+    </div>
+  </div>
+
+</div>
+
+<script>
+function speak(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('当前浏览器不支持语音播放');
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>

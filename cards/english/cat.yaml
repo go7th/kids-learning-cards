@@ -1,0 +1,55 @@
+type: english
+subject: cat
+age_band: 5-7
+audio_lang: en
+
+# 词条信息
+ipa: /kæt/
+pos: noun
+zh: 猫
+
+# 自然拼读
+phonics:
+  - { letter: c,  ipa: /k/ }
+  - { letter: a,  ipa: /æ/ }
+  - { letter: t,  ipa: /t/ }
+phonics_note: '读：「<b>k</b>—<b>æ</b>—<b>t</b>」连起来 → cat'
+
+family:
+  rime: -at
+  words:
+    - { emoji: '🐱', word: cat }
+    - { emoji: '🦇', word: bat }
+    - { emoji: '🎩', word: hat }
+    - { emoji: '🐀', word: rat }
+    - { emoji: '🐈', word: sat }
+    - { emoji: '🪤', word: mat }
+
+# 阅读阶梯
+phrase: a black cat
+phrase_zh: 一只黑猫
+sentence: I have a black cat.
+sentence_zh: 我有一只黑猫。
+
+# 互动问题
+question:
+  en: Do you like cats? What color?
+  zh: 你喜欢猫吗？什么颜色？
+
+# 亲子带法
+parent_steps:
+  - 指着图说："Look, a cat. 猫。" 让孩子跟读 3 遍。
+  - 模仿猫叫 "meow"，让孩子跟读。
+  - 问："Is the cat big or small?" 等孩子用英文或中文回答。
+  - 在动画或绘本里找一只猫，让孩子说 "It's a cat!"
+
+# AI 插画
+image:
+  prompt: a single cute fluffy cat sitting and smiling
+  seed: 110
+
+# 待生成的音频片段（key → 文本）
+audio:
+  word: cat
+  phrase: a black cat
+  sentence: I have a black cat.

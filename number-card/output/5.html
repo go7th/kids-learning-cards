@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 · 数字学习卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #EAF4FF;
+  --card: #FFFFFF;
+  --accent: #4A86E8;
+  --soft: #C8DEF8;
+  --text: #3A3A3A;
+  --muted: #8A8A8A;
+  --border: #DCE6F2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Quicksand','Noto Serif SC',sans-serif; padding: 16px 0; min-height: 100vh; }
+.card { max-width: 440px; margin: 0 auto; background: var(--card); border-radius: 24px; padding: 24px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.module { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed var(--border); }
+.module:last-child { border-bottom: none; margin-bottom: 0; }
+.module-title { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 12px; letter-spacing: 1px; }
+
+.hero { text-align: center; padding: 8px 0 16px; }
+.hero-num { font-size: 100px; font-weight: 700; color: var(--accent); line-height: 1; }
+.hero-bilingual { margin-top: 8px; font-size: 18px; }
+.hero-bilingual b { color: var(--accent); }
+.hero-meta { font-size: 13px; margin-top: 8px; }
+.hero-meta span { background: var(--soft); padding: 3px 10px; border-radius: 12px; margin: 0 4px; }
+
+.illustration { text-align: center; }
+.illustration img { width: 100%; max-width: 320px; border-radius: 16px; }
+
+/* 数感：5 个点子 */
+.dots { display: flex; justify-content: center; gap: 12px; margin: 6px 0; }
+.dot { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); }
+.fingers { font-size: 32px; text-align: center; letter-spacing: 4px; }
+
+/* 数的分解 */
+.decomp-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; font-size: 22px; font-weight: 700; }
+.decomp-row .left, .decomp-row .right { color: var(--accent); }
+.decomp-row .equals { color: var(--muted); font-size: 16px; }
+.decomp-blocks { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
+.decomp-blocks .block { width: 18px; height: 18px; border-radius: 4px; }
+.decomp-blocks .block.a { background: #F08C3F; }
+.decomp-blocks .block.b { background: #4A86E8; }
+
+/* 比较 */
+.compare { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 36px; font-weight: 700; }
+.compare .num { color: var(--accent); }
+.compare .op { color: var(--muted); }
+.compare .self { color: #E85A4F; transform: scale(1.2); }
+
+/* 加减 */
+.math-row { background: #EAF4FF; padding: 14px; border-radius: 12px; text-align: center; font-size: 24px; font-weight: 700; margin: 6px 0; color: var(--accent); }
+
+/* 双语句子 */
+.sentence { background: #EAF4FF; padding: 12px; border-radius: 12px; margin: 6px 0; }
+.sentence .zh { font-size: 18px; font-weight: 700; color: var(--accent); }
+.sentence .en { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { background: var(--accent); color: #fff; border: none; padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; flex: 1; min-width: 90px; }
+.btn:active { transform: scale(0.96); }
+
+.parent-step { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.parent-step .num { background: var(--accent); color: #fff; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.parent-step .text { font-size: 14px; line-height: 1.5; }
+
+.sources { font-size: 11px; color: var(--muted); line-height: 1.6; }
+.nav { text-align: center; margin-bottom: 12px; }
+.nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="nav"><a href="../../index.html">← 全部卡片</a></div>
+
+  <!-- M1. Hero -->
+  <div class="module hero">
+    <div class="hero-num">5</div>
+    <div class="hero-bilingual"><b>五</b> · five</div>
+    <div class="hero-meta">
+      <span>个位</span>
+      <span>单数</span>
+      <span>5-7 岁</span>
+    </div>
+  </div>
+
+  <!-- M2. 插画 -->
+  <div class="module illustration">
+    <img src="5.png" alt="数字 5">
+  </div>
+
+  <!-- M3. 数感 -->
+  <div class="module">
+    <div class="module-title">👁️ 数一数（数感）</div>
+    <div class="dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="fingers">✋</div>
+    <div style="text-align:center;font-size:13px;color:var(--muted);margin-top:6px;">5 个点 · 5 根手指</div>
+  </div>
+
+  <!-- M4. 数的分解 -->
+  <div class="module">
+    <div class="module-title">🧩 5 的分解</div>
+    <div class="decomp-row">
+      <span class="left">1</span><span class="equals">+</span><span class="right">4</span>
+      <span class="equals">=</span><span style="color:#E85A4F;">5</span>
+    </div>
+    <div class="decomp-blocks">
+      <div class="block a"></div>
+      <div class="block b"></div><div class="block b"></div><div class="block b"></div><div class="block b"></div>
+    </div>
+    <div class="decomp-row">
+      <span class="left">2</span><span class="equals">+</span><span class="right">3</span>
+      <span class="equals">=</span><span style="color:#E85A4F;">5</span>
+    </div>
+    <div class="decomp-blocks">
+      <div class="block a"></div><div class="block a"></div>
+      <div class="block b"></div><div class="block b"></div><div class="block b"></div>
+    </div>
+  </div>
+
+  <!-- M5. 比较与邻居 -->
+  <div class="module">
+    <div class="module-title">📊 比一比</div>
+    <div class="compare">
+      <span class="num">4</span><span class="op">&lt;</span>
+      <span class="self">5</span>
+      <span class="op">&lt;</span><span class="num">6</span>
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--muted);margin-top:6px;">5 比 4 多 1，比 6 少 1</div>
+  </div>
+
+  <!-- M6. 加减启蒙 -->
+  <div class="module">
+    <div class="module-title">➕ 加加减减</div>
+    <div class="math-row">3 + 2 = 5</div>
+    <div class="math-row">5 − 1 = 4</div>
+  </div>
+
+  <!-- M7. 生活情境 -->
+  <div class="module">
+    <div class="module-title">🏠 生活里的 5</div>
+    <div class="sentence">
+      <div class="zh">我有五根手指。</div>
+      <div class="en">I have five fingers.</div>
+    </div>
+    <div class="sentence">
+      <div class="zh">妈妈买了五个苹果。</div>
+      <div class="en">Mom bought five apples.</div>
+    </div>
+  </div>
+
+  <!-- M8. 听我读 -->
+  <div class="module">
+    <div class="module-title">🔊 听我读 / 跟着读</div>
+    <div class="btn-row">
+      <button class="btn" onclick="play('audio/5_zh.wav')">🔊 五</button>
+      <button class="btn" onclick="play('audio/5_en.wav')">🔊 five</button>
+      <button class="btn" onclick="play('audio/5_phrase.wav')">🔊 五个苹果</button>
+    </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="btn" onclick="play('audio/5_decomp.wav')">🔊 三加二等于五</button>
+      <button class="btn" onclick="play('audio/5_sentence.wav')">🔊 句子</button>
+    </div>
+    <audio id="player" preload="none"></audio>
+  </div>
+
+  <!-- M9. 亲子互动 -->
+  <div class="module">
+    <div class="module-title">👨‍👩‍👧 爸妈 3 分钟带法</div>
+    <div class="parent-step"><div class="num">1</div><div class="text">伸出一只手，让孩子数 1-2-3-4-5。</div></div>
+    <div class="parent-step"><div class="num">2</div><div class="text">在家里找 5 个红色物品。</div></div>
+    <div class="parent-step"><div class="num">3</div><div class="text">拿出 5 颗豆子，先分成 1+4，再分成 2+3。</div></div>
+    <div class="parent-step"><div class="num">4</div><div class="text">问："4 比 5 少几个？"（答案：1 个）</div></div>
+  </div>
+
+  <div class="module">
+    <div class="sources">
+      📚 人教版一上数学 · 皮亚杰数感发展论 · CPA 学习路径<br>
+      🎨 插画：本地 mflux + FLUX.1-schnell<br>
+      🔊 发音：本地 IndexTTS-2
+    </div>
+  </div>
+<!-- AUTO-CROSS-LINKS-START -->
+  <!-- no related cards yet -->
+  <!-- AUTO-CROSS-LINKS-END -->
+</div>
+
+<script>
+const player = document.getElementById('player');
+function play(src) {
+  player.pause(); player.src = src; player.currentTime = 0;
+  player.play().catch(e => console.error('播放失败:', e));
+}
+</script>
+</body>
+</html>
